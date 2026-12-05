@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DEFEMNHS | Campus Notices</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <img src="C:\Users\casic\Downloads\defemnhs logo.jpeg"
+                 class="logo"
+                 alt="School Logo">
+
+            <div class="school-info">
+                <h1>Don Eufemio F. Eriguel</h1>
+                <h2>Memorial National High School</h2>
+                <p>Welcome to our Official Campus Notices</p>
+            </div>
+
+        </header>
+
+
+        <!-- NAVIGATION MENU -->
+        <nav class="menu">
+
+            <h2>Navigation</h2>
+
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="#notices">Campus Notices</a>
+            <a href="#deadlines">Deadlines</a>
+            <a href="#submit">Post a Notice</a>
+
+        </nav>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- WELCOME SECTION -->
+            <section id="about" class="welcome">
+
+                <h2>Welcome to DEFEMNHS!</h2>
+
+                <p>
+                    Stay updated with the latest school announcements,
+                    activities, important reminders, and academic events.
+                </p>
+
+                <h3>Hail Beloved Alma Mater!</h3>
+
+            </section>
+
+
+            <hr>
+
+
+            <!-- CAMPUS NOTICES -->
+            <section id="notices">
+
+                <h2>Latest Campus Notices</h2>
+
+                <article class="notice">
+
+                    <h3>Library Hours Extended</h3>
+
+                    <p class="meta">
+                        <time datetime="2026-10-12">
+                            October 12, 2026
+                        </time>
+
+                        <span class="tag academic">Academic</span>
+                    </p>
+
+                    <p>
+                        The school library will remain open until
+                        9 PM during midterm week to provide students
+                        additional study time.
+                    </p>
+
+                </article>
+
+
+                <article class="notice">
+
+                    <h3>School Activities Announcement</h3>
+
+                    <p class="meta">
+                        <time datetime="2026-11-21">
+                            November 21, 2026
+                        </time>
+
+                        <span class="tag event">Event</span>
+                    </p>
+
+                    <p>
+                        Students are encouraged to participate in
+                        upcoming school activities and programs.
+                        Please coordinate with your respective advisers.
+                    </p>
+
+                </article>
+
+
+                <article class="notice">
+
+                    <h3>Important Student Reminder</h3>
+
+                    <p class="meta">
+                        <time datetime="2026-11-21">
+                            November 21, 2026
+                        </time>
+
+                        <span class="tag general">General</span>
+                    </p>
+
+                    <p>
+                        All students are reminded to follow school
+                        policies and maintain cleanliness within
+                        the campus.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <hr>
+
+
+            <!-- UPCOMING DEADLINES -->
+            <section id="deadlines">
+
+                <h2>Upcoming Deadlines</h2>
+
+                <table>
+
+                    <caption>Important School Activities</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Activity</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Enrolment Ends</td>
+                            <td>January 20</td>
+                        </tr>
+
+                        <tr>
+                            <td>Programming Contest Registration</td>
+                            <td>January 25</td>
+                        </tr>
+
+                        <tr>
+                            <td>School Activities</td>
+                            <td>To Be Announced</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <hr>
+
+
+            <!-- FACULTY MEMBERS -->
+            <section class="faculty">
+
+                <h2>Our School Community</h2>
+
+                <img src="images/deped.jpg"
+                     class="philippines"
+                     alt="Department of Education Logo">
+
+                <p>
+                    Our school is committed to providing quality
+                    education and developing responsible,
+                    knowledgeable, and productive students.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- RIGHT SIDE / POST NOTICE -->
+        <aside class="right" id="submit">
+
+            <h2>Post a Notice</h2>
+
+            <p class="form-description">
+                Submit an announcement for the school community.
+            </p>
+
+            <form action="#" method="post">
+
+                <label for="title">Notice Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter notice title"
+                    maxlength="100"
+                    required
+                >
+
+
+                <label for="category">Category</label>
+
+                <select id="category" name="category">
+
+                    <option value="academic">Academic</option>
+                    <option value="event">Event</option>
+                    <option value="general">General</option>
+
+                </select>
+
+
+                <label for="date">Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                >
+
+
+                <label for="message">Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Write your announcement here..."
+                    required
+                ></textarea>
+
+
+                <label for="email">Your Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                >
+
+
+                <button type="submit">
+                    Post Notice
+                </button>
+
+            </form>
+
+        </aside>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <h3>DEFEMNHS</h3>
+
+            <p>
+                Don Eufemio F. Eriguel Memorial National High School
+            </p>
+
+            <p>
+                © 2026 All Rights Reserved.
+            </p>
+
+            <p>Hail Beloved Alma Mater!</p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
