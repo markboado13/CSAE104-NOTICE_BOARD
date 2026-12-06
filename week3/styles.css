@@ -1,0 +1,838 @@
+
+/* COLOR SETTINGS */
+:root {
+
+    --blue: #1456a0;
+    --dark-blue: #0b2f5b;
+    --light-blue: #eaf3ff;
+
+    --background: #f5f8fc;
+    --white: #ffffff;
+
+    --text: #1d2939;
+    --gray: #667085;
+
+}
+
+
+/* DARK MODE */
+
+[data-theme="dark"] {
+
+    --background: #101a29;
+    --white: #172538;
+
+    --text: #ffffff;
+    --gray: #b4c2d4;
+
+    --light-blue: #243d5c;
+
+}
+
+
+/* GENERAL SETTINGS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* SPLASH SCREEN */
+
+.splash {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    place-content: center;
+
+    justify-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #0b2f5b,
+        #1767bb
+    );
+
+}
+
+.splash h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+}
+
+.school-logo {
+
+    width: 80px;
+    height: 80px;
+
+    object-fit: cover;
+
+    border: 3px solid white;
+
+    border-radius: 50%;
+
+}
+
+
+/* LOADING ANIMATION */
+
+.loader {
+
+    width: 35px;
+    height: 35px;
+
+    border: 4px solid #ffffff55;
+
+    border-top-color: white;
+
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+
+}
+
+@keyframes spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* HEADER */
+
+.header {
+
+    background: var(--dark-blue);
+
+    color: white;
+
+    padding: 15px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 90px;
+
+}
+
+.header-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.brand h2 {
+
+    font-size: 14px;
+
+    font-family: Georgia, serif;
+
+    line-height: 1.5;
+
+}
+
+
+/* SIDEBAR TOGGLE BUTTON */
+
+.menu-toggle {
+
+    color: white;
+
+    background: none;
+
+    border: none;
+
+    font-size: 27px;
+
+    cursor: pointer;
+
+    padding: 8px;
+
+}
+
+.menu-toggle:hover {
+
+    background: #ffffff20;
+
+    border-radius: 5px;
+
+}
+
+
+/* PAGE LAYOUT */
+
+.page-layout {
+
+    display: flex;
+
+    min-height: calc(100vh - 90px);
+
+}
+
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+
+    width: 250px;
+
+    min-width: 250px;
+
+    background: var(--white);
+
+    border-right: 1px solid #dce3ec;
+
+    display: flex;
+
+    flex-direction: column;
+
+    transition: width 0.3s ease,
+                min-width 0.3s ease;
+
+    overflow: hidden;
+
+}
+
+.sidebar-heading {
+
+    padding: 25px 20px 15px;
+
+    color: var(--gray);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+}
+
+.sidebar-navigation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 10px;
+
+}
+
+.sidebar-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-family: Arial, sans-serif;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+
+    background: var(--light-blue);
+
+    color: var(--blue);
+
+}
+
+.nav-icon {
+
+    min-width: 25px;
+
+    text-align: center;
+
+    font-size: 22px;
+
+}
+
+.sidebar-footer {
+
+    margin-top: auto;
+
+    padding: 20px;
+
+    color: var(--gray);
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+}
+
+
+/* COLLAPSED SIDEBAR */
+
+.sidebar.collapsed {
+
+    width: 75px;
+
+    min-width: 75px;
+
+}
+
+.sidebar.collapsed .sidebar-heading,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .sidebar-footer {
+
+    display: none;
+
+}
+
+.sidebar.collapsed .sidebar-link {
+
+    justify-content: center;
+
+    padding: 14px 5px;
+
+}
+
+.sidebar.collapsed .nav-icon {
+
+    font-size: 24px;
+
+}
+
+
+/* MAIN CONTENT */
+
+.content-area {
+
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.container {
+
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+}
+
+
+/* HOMEPAGE HERO */
+
+.hero {
+
+    margin: 35px 0;
+
+    padding: 65px 35px;
+
+    border-radius: 15px;
+
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #0b2f5b,
+        #1e6fc1
+    );
+
+}
+
+.hero h1 {
+
+    font-size: 40px;
+
+    font-family: Georgia, serif;
+
+}
+
+.hero span {
+
+    color: #b9dcff;
+
+}
+
+.hero p {
+
+    line-height: 1.7;
+
+}
+
+
+/* BUTTONS */
+
+.button {
+
+    display: inline-block;
+
+    background: var(--blue);
+
+    color: white;
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+
+}
+
+.button:hover {
+
+    background: var(--dark-blue);
+
+}
+
+
+/* SECTIONS */
+
+.section {
+
+    margin: 55px 0;
+
+    scroll-margin-top: 20px;
+
+}
+
+.section h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: 28px;
+
+}
+
+
+/* NOTICE CARDS */
+
+.notice-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+
+}
+
+.notice-card {
+
+    background: var(--white);
+
+    padding: 20px;
+
+    border-left: 4px solid var(--blue);
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px #00000010;
+
+}
+
+.notice-card h3 {
+
+    margin-top: 0;
+
+}
+
+.notice-card p {
+
+    color: var(--gray);
+
+    line-height: 1.6;
+
+}
+
+.notice-meta {
+
+    font-size: 12px;
+
+    color: var(--gray);
+
+}
+
+.category {
+
+    display: inline-block;
+
+    background: var(--light-blue);
+
+    color: var(--blue);
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    margin: 5px;
+
+}
+
+
+/* FORMS */
+
+form {
+
+    background: var(--white);
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+}
+
+input,
+select,
+textarea {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 8px 0 18px;
+
+    border: 1px solid #ccd5df;
+
+    border-radius: 7px;
+
+    font-family: Arial, sans-serif;
+
+}
+
+textarea {
+
+    resize: vertical;
+
+}
+
+
+/* DEADLINES */
+
+.deadline-card {
+
+    background: var(--white);
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    overflow-x: auto;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+
+}
+
+th {
+
+    background: var(--blue);
+
+    color: white;
+
+    padding: 12px;
+
+    text-align: left;
+
+}
+
+td {
+
+    padding: 13px;
+
+    border-bottom: 1px solid #ddd;
+
+}
+
+
+/* FOOTER */
+
+footer {
+
+    background: var(--dark-blue);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 30px;
+
+    margin-top: auto;
+
+}
+
+footer .school-logo {
+
+    margin-bottom: 10px;
+
+}
+
+
+/* LOGIN MODAL */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #00000099;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 15px;
+
+    z-index: 100;
+
+}
+
+.modal-content {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 400px;
+
+    background: var(--white);
+
+    color: var(--text);
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+}
+
+.modal-content input {
+
+    margin-bottom: 12px;
+
+}
+
+.modal-content .button {
+
+    width: 100%;
+
+}
+
+.close-button {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 10px;
+
+    background: none;
+
+    border: none;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    color: var(--text);
+
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 760px) {
+
+    .header {
+
+        padding: 12px 15px;
+
+    }
+
+    .brand h2 {
+
+        font-size: 10px;
+
+    }
+
+    .brand .school-logo {
+
+        width: 50px;
+
+        height: 50px;
+
+    }
+
+    .page-layout {
+
+        position: relative;
+
+    }
+
+    .sidebar {
+
+        position: fixed;
+
+        top: 90px;
+
+        bottom: 0;
+
+        left: 0;
+
+        z-index: 50;
+
+        width: 250px;
+
+        min-width: 250px;
+
+        box-shadow: 5px 0 15px #00000020;
+
+    }
+
+    .sidebar.collapsed {
+
+        transform: translateX(-105%);
+
+        width: 250px;
+
+        min-width: 250px;
+
+    }
+
+    .sidebar.collapsed .sidebar-heading,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .sidebar-footer {
+
+        display: block;
+
+    }
+
+    .sidebar.collapsed .sidebar-link {
+
+        justify-content: flex-start;
+
+        padding: 14px 15px;
+
+    }
+
+    .container {
+
+        width: 92%;
+
+    }
+
+    .notice-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .hero {
+
+        padding: 40px 22px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 28px;
+
+    }
+
+    .section h2 {
+
+        font-size: 24px;
+
+    }
+
+}

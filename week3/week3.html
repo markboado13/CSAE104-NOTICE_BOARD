@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DEFEMNHS | School Notice Board</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <section id="splash" class="splash">
+
+        <img src="C:\Users\casic\Downloads\defemnhs logo.jpeg"
+             class="school-logo"
+             alt="School Logo">
+
+        <h1>
+            DON EUFEMIO F. ERIGUEL
+            <br>
+            MEMORIAL NATIONAL HIGH SCHOOL
+        </h1>
+
+        <div class="loader"></div>
+
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+    <div id="app" class="hidden">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="header-left">
+
+                <button id="menuToggle"
+                        class="menu-toggle"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="true">
+                    ☰
+                </button>
+
+                <div class="brand">
+
+                    <img src="C:\Users\casic\Downloads\defemnhs logo.jpeg"
+                         class="school-logo"
+                         alt="School Logo">
+
+                    <h2>
+                        DON EUFEMIO F. ERIGUEL
+                        <br>
+                        MEMORIAL NATIONAL HIGH SCHOOL
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE LAYOUT -->
+        <div class="page-layout">
+
+            <!-- LEFT SIDEBAR -->
+            <aside id="sidebar" class="sidebar">
+
+                <div class="sidebar-heading">
+                    <span>MAIN MENU</span>
+                </div>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="#home" class="sidebar-link active">
+
+                        <span class="nav-icon">⌂</span>
+
+                        <span class="nav-label">Home</span>
+
+                    </a>
+
+
+                    <a href="#notices" class="sidebar-link">
+
+                        <span class="nav-icon">▤</span>
+
+                        <span class="nav-label">Notices</span>
+
+                    </a>
+
+
+                    <a href="#deadlines" class="sidebar-link">
+
+                        <span class="nav-icon">▦</span>
+
+                        <span class="nav-label">Deadlines</span>
+
+                    </a>
+
+
+                    <a href="#post" class="sidebar-link">
+
+                        <span class="nav-icon">✎</span>
+
+                        <span class="nav-label">Post a Notice</span>
+
+                    </a>
+
+
+                    <button id="loginOpen" class="sidebar-link">
+
+                        <span class="nav-icon">♙</span>
+
+                        <span class="nav-label">Login</span>
+
+                    </button>
+
+
+                    <button id="themeToggle" class="sidebar-link">
+
+                        <span class="nav-icon">☾</span>
+
+                        <span class="nav-label">Dark Mode</span>
+
+                    </button>
+
+                </nav>
+
+
+                <div class="sidebar-footer">
+
+                    <p>School Notice Board</p>
+
+                </div>
+
+            </aside>
+
+
+            <!-- MAIN CONTENT -->
+            <div class="content-area">
+
+                <main class="container">
+
+                    <!-- HOMEPAGE -->
+                    <section id="home" class="hero">
+
+                        <p>OFFICIAL SCHOOL ANNOUNCEMENTS</p>
+
+                        <h1>
+                            Welcome to the
+                            <span>School Notice Board</span>
+                        </h1>
+
+                        <p>
+                            Stay updated with the latest announcements,
+                            school activities, and important deadlines.
+                        </p>
+
+                        <a href="#notices" class="button">
+                            View Announcements
+                        </a>
+
+                    </section>
+
+
+                    <!-- NOTICES -->
+                    <section id="notices" class="section">
+
+                        <h2>School Notices</h2>
+
+                        <p id="noticeCount">0 notices</p>
+
+                        <div id="noticeList" class="notice-grid"></div>
+
+                    </section>
+
+
+                    <!-- POST A NOTICE -->
+                    <section id="post" class="section">
+
+                        <h2>Post a Notice</h2>
+
+                        <form id="noticeForm">
+
+                            <label for="noticeTitle">Notice Title</label>
+
+                            <input
+                                type="text"
+                                id="noticeTitle"
+                                placeholder="Enter notice title"
+                                required
+                            >
+
+
+                            <label for="noticeCategory">Category</label>
+
+                            <select id="noticeCategory">
+
+                                <option value="Academic">Academic</option>
+
+                                <option value="Event">Event</option>
+
+                                <option value="General">General</option>
+
+                            </select>
+
+
+                            <label for="noticeDate">Date</label>
+
+                            <input
+                                type="date"
+                                id="noticeDate"
+                                required
+                            >
+
+
+                            <label for="noticeEmail">Your Email</label>
+
+                            <input
+                                type="email"
+                                id="noticeEmail"
+                                placeholder="Your email"
+                                required
+                            >
+
+
+                            <label for="noticeMessage">Message</label>
+
+                            <textarea
+                                id="noticeMessage"
+                                rows="5"
+                                placeholder="Write your announcement..."
+                                required
+                            ></textarea>
+
+
+                            <button type="submit" class="button">
+                                Post Notice
+                            </button>
+
+                            <p id="formMessage"></p>
+
+                        </form>
+
+                    </section>
+
+
+                    <!-- DEADLINES -->
+                    <section id="deadlines" class="section">
+
+                        <h2>Upcoming Deadlines</h2>
+
+                        <div class="deadline-card">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Activity</th>
+                                        <th>Date</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>Enrollment Requirements</td>
+                                        <td>January 20</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>School Program</td>
+                                        <td>January 25</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Library Book Return</td>
+                                        <td>January 30</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                </main>
+
+
+                <!-- FOOTER -->
+                <footer>
+
+                    <img src="C:\Users\casic\Downloads\defemnhs logo.jpeg"
+                         class="school-logo"
+                         alt="School Logo">
+
+                    <h3>
+                        Don Eufemio F. Eriguel Memorial National High School
+                    </h3>
+
+                    <p>School Notice Board</p>
+
+                </footer>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN MODAL -->
+    <div id="authModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="modalClose" class="close-button">
+                ×
+            </button>
+
+            <h2 id="authTitle">Login</h2>
+
+            <form id="authForm">
+
+                <div id="nameField" class="hidden">
+
+                    <input
+                        type="text"
+                        id="accountName"
+                        placeholder="Your Name"
+                    >
+
+                </div>
+
+
+                <input
+                    type="email"
+                    id="accountEmail"
+                    placeholder="Email"
+                    required
+                >
+
+
+                <input
+                    type="password"
+                    id="accountPassword"
+                    placeholder="Password (8+ characters)"
+                    minlength="8"
+                    required
+                >
+
+
+                <div id="confirmField" class="hidden">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm Password"
+                    >
+
+                </div>
+
+
+                <button type="submit" id="authSubmit" class="button">
+                    Login
+                </button>
+
+            </form>
+
+
+            <p id="authMessage"></p>
+
+
+            <button id="authSwitch" type="button">
+                Create an account
+            </button>
+
+
+            <button id="logoutButton" class="hidden">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
